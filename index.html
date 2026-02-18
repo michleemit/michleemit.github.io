@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just People Meeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f8f7;
+    --light-grey: #efefed;
+    --mid-grey: #d1d0cc;
+    --text-grey: #8a8a85;
+    --text-dark: #1a1a18;
+    --navy: #0f2044;
+    --navy-light: #1a3560;
+    --navy-accent: #2a4a80;
+    --gold: #c9a84c;
+    --success: #2d6a4f;
+    --danger: #c1121f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    animation: fadeIn 0.4s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── REGISTRATION ── */
+  #screen-register {
+    background: var(--white);
+    gap: 40px;
+  }
+  .brand-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--navy);
+  }
+  .brand-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .brand-subtitle {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 300;
+  }
+  .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .form-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--mid-grey);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text-dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--navy); }
+  .form-error {
+    font-size: 12px;
+    color: var(--danger);
+    min-height: 16px;
+    font-weight: 300;
+  }
+  .btn-primary {
+    padding: 15px 32px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+  /* ── HOME ── */
+  #screen-home {
+    background: var(--off-white);
+    justify-content: space-between;
+    padding: 60px 24px 40px;
+    gap: 0;
+  }
+  .home-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .home-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 400;
+  }
+  .home-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .home-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .home-logo-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 400;
+  }
+  .play-btn {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 32px rgba(15,32,68,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-btn:hover {
+    background: var(--navy-light);
+    transform: scale(1.04);
+    box-shadow: 0 12px 40px rgba(15,32,68,0.28);
+  }
+  .home-bottom {
+    width: 100%;
+    max-width: 500px;
+  }
+  .leaderboard-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .leaderboard-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .leaderboard-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .leaderboard-row:last-child { border-bottom: none; }
+  .leaderboard-rank {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--mid-grey);
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .leaderboard-rank.top { color: var(--gold); }
+  .leaderboard-player { flex: 1; font-size: 14px; font-weight: 400; }
+  .leaderboard-player.is-me { font-weight: 500; color: var(--navy); }
+  .leaderboard-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .leaderboard-date { font-size: 11px; color: var(--text-grey); }
+  .percentile-badge {
+    margin-top: 14px;
+    padding: 10px 16px;
+    background: var(--off-white);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--navy);
+    text-align: center;
+    letter-spacing: 0.03em;
+    border-left: 3px solid var(--navy);
+  }
+  .loading-lb {
+    font-size: 13px;
+    color: var(--text-grey);
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  /* ── GAME ── */
+  #screen-game {
+    background: var(--white);
+    padding: 24px 24px 32px;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .game-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .game-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--text-dark);
+    line-height: 1.35;
+    max-width: 440px;
+    min-height: 64px;
+  }
+  .timer-bar-wrap {
+    width: 100%;
+    max-width: 440px;
+    height: 3px;
+    background: var(--light-grey);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .timer-bar {
+    height: 100%;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: width 0.1s linear, background 0.3s;
+    transform-origin: left;
+  }
+  .timer-bar.urgent { background: var(--danger); }
+
+  .photos-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 8px 0;
+  }
+  .swipe-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--mid-grey);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .swipe-arrow:hover { color: var(--navy); }
+  .swipe-arrow span {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .swipe-arrow-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .photo-card {
+    flex: 1;
+    max-width: 180px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: relative;
+    aspect-ratio: 1/1.1;
+    background: var(--light-grey);
+  }
+  .photo-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15,32,68,0.16);
+  }
+  .photo-card.selected-correct { border-color: var(--success); }
+  .photo-card.selected-wrong { border-color: var(--danger); }
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .game-footer {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .streak-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+    font-weight: 400;
+  }
+  .streak-ticker {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .streak-pip {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--light-grey);
+    transition: background 0.3s;
+  }
+  .streak-pip.active { background: var(--navy); }
+  .streak-pip.pulse {
+    animation: pipPulse 0.4s ease;
+  }
+  @keyframes pipPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.6); }
+    100% { transform: scale(1); }
+  }
+  .streak-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  /* ── CORRECT ── */
+  #screen-correct {
+    background: var(--white);
+    gap: 24px;
+  }
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -10px;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .correct-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--off-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .correct-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--navy);
+  }
+  .correct-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+  .correct-title-label {
+    font-size: 13px;
+    color: var(--text-grey);
+    text-align: center;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .streak-callout {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .streak-callout-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+  }
+  .next-countdown {
+    font-size: 13px;
+    color: var(--text-grey);
+    animation: fadeBlink 1s infinite;
+  }
+  @keyframes fadeBlink {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── WRONG ── */
+  #screen-wrong {
+    background: var(--off-white);
+    gap: 20px;
+    text-align: center;
+  }
+  .wrong-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .wrong-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--text-dark);
+  }
+  .wrong-answer-reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .wrong-photo {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid var(--mid-grey);
+  }
+  .wrong-was {
+    font-size: 12px;
+    color: var(--text-grey);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .wrong-correct-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--navy);
+  }
+  .wrong-score-final {
+    font-size: 14px;
+    color: var(--text-dark);
+  }
+  .wrong-score-final span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--navy);
+  }
+
+  /* ── SWIPE ANIMATION ── */
+  @keyframes swipeLeft {
+    to { transform: translateX(-120%) rotate(-12deg); opacity: 0; }
+  }
+  @keyframes swipeRight {
+    to { transform: translateX(120%) rotate(12deg); opacity: 0; }
+  }
+  .swiping-left { animation: swipeLeft 0.3s ease forwards; }
+  .swiping-right { animation: swipeRight 0.3s ease forwards; }
+
+  /* ── UTILS ── */
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--mid-grey);
+    margin: 4px 0;
+  }
+
+  /* Touch / swipe overlay */
+  .swipe-zone {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<!-- SCREEN: REGISTER -->
+<div class="screen active" id="screen-register">
+  <div class="brand-mark">
+    <div class="brand-dot"></div>
+    <div class="brand-title">Just People<br>Meeting</div>
+    <div class="brand-subtitle">Know the people around you</div>
+  </div>
+  <div class="register-form">
+    <div>
+      <div class="form-label">Your name</div>
+      <input class="form-input" id="name-input" type="text" placeholder="First name" maxlength="24" autocomplete="off" />
+    </div>
+    <div class="form-error" id="name-error"></div>
+    <button class="btn-primary" id="register-btn">Continue</button>
+  </div>
+</div>
+
+<!-- SCREEN: HOME -->
+<div class="screen" id="screen-home">
+  <div class="home-top">
+    <div class="home-greeting">Hello,</div>
+    <div class="home-name" id="home-name-display">—</div>
+  </div>
+  <div class="home-middle">
+    <div class="home-logo-small">Just People Meeting</div>
+    <button class="play-btn" id="play-btn">Play</button>
+  </div>
+  <div class="home-bottom">
+    <div class="leaderboard-card">
+      <div class="leaderboard-title">Leaderboard</div>
+      <div id="leaderboard-list"><div class="loading-lb">Loading…</div></div>
+      <div id="percentile-display"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: GAME -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div class="game-question" id="game-question">Loading…</div>
+    <div class="timer-bar-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+  </div>
+
+  <div class="photos-area" id="photos-area">
+    <div class="swipe-arrow" id="arrow-left" onclick="chooseLeft()">
+      <span>←</span>
+      <span class="swipe-arrow-label">Left</span>
+    </div>
+    <div class="photo-card" id="photo-left" onclick="chooseLeft()">
+      <img id="img-left" src="" alt="" />
+    </div>
+    <div class="photo-card" id="photo-right" onclick="chooseRight()">
+      <img id="img-right" src="" alt="" />
+    </div>
+    <div class="swipe-arrow" id="arrow-right" onclick="chooseRight()">
+      <span>→</span>
+      <span class="swipe-arrow-label">Right</span>
+    </div>
+  </div>
+
+  <div class="game-footer">
+    <div class="streak-label">Streak</div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="streak-ticker" id="streak-ticker"></div>
+      <div class="streak-number" id="streak-number">0</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: CORRECT -->
+<div class="screen" id="screen-correct">
+  <div class="correct-icon">✓</div>
+  <div class="correct-title">Correct</div>
+  <div class="divider"></div>
+  <div class="correct-name" id="correct-name"></div>
+  <div class="correct-title-label" id="correct-role"></div>
+  <div style="margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+    <div class="streak-callout" id="correct-streak-num"></div>
+    <div class="streak-callout-label">in a row</div>
+  </div>
+  <div class="next-countdown" id="next-countdown">Next question in 2…</div>
+</div>
+
+<!-- SCREEN: WRONG -->
+<div class="screen" id="screen-wrong">
+  <div class="wrong-icon">○</div>
+  <div class="wrong-title">Better next time</div>
+  <div class="wrong-answer-reveal">
+    <div class="wrong-was">That was</div>
+    <img class="wrong-photo" id="wrong-photo" src="" alt="" />
+    <div class="wrong-correct-name" id="wrong-correct-name"></div>
+    <div class="correct-title-label" id="wrong-correct-role"></div>
+  </div>
+  <div class="divider"></div>
+  <div class="wrong-score-final">Best streak — <span id="wrong-best-score">0</span></div>
+  <button class="btn-primary" id="wrong-home-btn" style="margin-top:12px;">Back to Home</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const PEOPLE = [{"id":"linda-bammann","name":"Linda B. Bammann","title":"Director since 2013","bio":"Linda B. Bammann was Deputy Head of Risk Management at the firm from 2004 until her retirement in 2005. Previously she was Executive Vice President and Chief Risk Management Officer at Bank One Corporation from 2001 to 2004 and, before then, Senior Managing Director of Banc One Capital Markets, Inc. She was also a member of Bank One's executive planning group. From 1992 to 2000 she was a Managing Director with UBS Warburg LLC and predecessor firms. Ms. Bammann served as a director of The Federal Home Mortgage Corporation (Freddie Mac) from 2008 until 2013, during which time she was a member of its Compensation Committee. She served as a member of Freddie Mac's Audit Committee from 2008 until 2010 and as Chair of its Business and Risk Committee from 2010 until 2013. Ms. Bammann also served ","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-lindabbammann.jpg","group":"board_of_directors"},{"id":"michele-g-buck","name":"Michele G. Buck","title":"Director since 2025","bio":"Michele G. Buck serves as a Special Advisor to The Hershey Company. She was Chairman, President and Chief Executive Officer at Hershey until her retirement in August 2025. Ms. Buck held several senior leadership roles within Hershey prior to becoming President and CEO in 2017 and Chairman in 2019, serving as Hershey's Chief Operating Officer as well as President of its North America operations and Global Chief Growth Officer. Ms. Buck previously served on the Board of Directors at New York Life, where she served two terms as Lead Independent Director. In addition, Ms. Buck was Benefit Co-Chair for the Children's Brain Tumor Foundation. Ms. Buck graduated from Shippensburg University and received an M.B.A. from the University of North Carolina at Chapel Hill.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-michele-g-buck.jpg","group":"board_of_directors"},{"id":"stephen-burke","name":"Stephen B. Burke","title":"Director since 2004","bio":"Stephen B. Burke is a Senior Advisor of Comcast Corporation. He was Chairman of NBCUniversal, LLC and NBCUniversal Media, LLC from 2011 until his retirement in 2020. He was Chief Executive Officer and President of NBCUniversal LLC and NBCUniversal Media, LLC from 2011 to 2019, Chief Operating Officer of Comcast Corporation from 2004 until 2011, and President of Comcast Cable Communications, Inc. from 1998 until 2010. Before joining Comcast, Mr. Burke served with The Walt Disney Company as President of ABC Broadcasting. He joined The Walt Disney Company in 1986, and helped develop and found The Disney Store and lead a comprehensive restructuring of Euro Disney S.A. Mr. Burke has been a director of Berkshire Hathaway Inc. since 2009. Mr. Burke graduated from Colgate University and received a","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-stephenbburke.jpg","group":"board_of_directors"},{"id":"alicia-boler-davis","name":"Alicia Boler Davis","title":"Director since 2023","bio":"Alicia Boler Davis has been the President of Ford Pro since October 2025. Prior to joining Ford Pro, she served as CEO of Alto Pharmacy, LLC since 2022 and in leadership roles at Amazon.com, Inc., including Senior Vice President of Global Customer Fulfillment from 2021 to 2022 and member of the Senior Team (S-Team) from 2020 to 2022. Prior to her roles at Alto and Amazon, she spent nearly 25 years at General Motors Company where she became Executive Vice President of Global Manufacturing and Labor Relations in 2016. Ms. Davis served as a director of General Mills, Inc. from 2016 to 2019. Ms. Davis graduated from Northwestern University, received a Master of Science and an Honorary Doctor of Engineering degree from Rensselaer Polytechnic Institute, and received an M.B.A. from Indiana Univer","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-alicia-boler-davis.jpg","group":"board_of_directors"},{"id":"jamie-dimon","name":"Jamie Dimon","title":"Chairman and Chief Executive Officer","bio":"Jamie Dimon is Chairman of the Board and Chief Executive Officer of the firm, a global financial services firm with assets of $3.2 trillion and operations worldwide. The firm is a leader in investment banking, financial services for consumers, small business, commercial banking, financial transaction processing and asset management. Dimon became CEO on January 1, 2006 and one year later also became Chairman of the Board. He was named President and Chief Operating Officer upon the company's merger with Bank One Corporation on July 1, 2004. Dimon joined Bank One as Chairman and CEO in 2000. Dimon began his career at American Express Company. He served as President and Chief Operating Officer of Travelers from 1990 through 1998 while concurrently serving as Chief Operating Officer of its Smit","image_url":"https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/who-we-are/our-leadership/headshots/headshot-jamiedimon.png","group":"board_of_directors"},{"id":"alex-gorsky","name":"Alex Gorsky","title":"Director since 2022","bio":"Alex Gorsky retired from the Chairman and Chief Executive Officer roles at Johnson & Johnson in 2021 and then served as Executive Chairman during 2022. Mr. Gorsky currently sits on the boards of Apple, IBM and the Travis Manion Foundation, and serves on the Business Council and the Wharton School of the University of Pennsylvania Board of Advisors. He is also a former member of the Business Roundtable. Mr. Gorsky graduated from the United States Military Academy and received an M.B.A. from the Wharton School of the University of Pennsylvania.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-alex-gorsky.jpg","group":"board_of_directors"},{"id":"mellody-hobson","name":"Mellody Hobson","title":"Director since 2018","bio":"Mellody Hobson has been the Co-CEO of Ariel Investments, LLC, an investment management firm, since 2019 and President and Director since 2000. She has also served as Chair of the Board of Trustees of the Ariel Investment Trust, a registered investment company advised by Ariel Investments, since 2006. Ms. Hobson has been a director of Starbucks Corporation since 2005 and has served as its Vice Chair since 2018. She served as a director of The Estée Lauder Companies Inc. from 2005 to 2018 and as a director of DreamWorks Animation SKG, Inc. from 2004 to 2016. Ms. Hobson works with a number of civic, non-profit and professional organizations, acting as a Director of the Chicago Public Education Fund; Chair of After School Matters; a member of the Executive Committee of the Investment Company I","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-mellody-hobson.jpg","group":"board_of_directors"},{"id":"phebe-n-novakovic","name":"Phebe N. Novakovic","title":"Director since 2020","bio":"Phebe N. Novakovic has been the Chairman and Chief Executive Officer of General Dynamics since 2013. She was the President and Chief Operating Officer of General Dynamics in 2012, Executive Vice President of Marine Systems from 2010 to 2012, Senior Vice President of Planning and Development from 2005 to 2012, and Vice President from 2002 to 2005. Ms. Novakovic served as a director of Abbott Laboratories from 2010 to 2021. Ms. Novakovic graduated from Smith College and received an M.B.A. from University of Pennsylvania Wharton School.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-phebe-novakovic.jpg","group":"board_of_directors"},{"id":"virginia-rometty","name":"Virginia M. Rometty","title":"Director since 2020","bio":"Virginia M. Rometty retired from the President and Chief Executive Officer roles at IBM on April 6, 2020 and as Executive Chairman of the Board on December 31, 2020. She had been the Chairman, President and Chief Executive Officer of IBM since 2012. Mrs. Rometty is a member of the Council on Foreign Relations and the Peterson Institute for International Economics. She is also a Trustee of Northwestern University and on the Board of Overseers and Managers of the Memorial Sloan-Kettering Cancer Center. She is also a former member of the President's Export Council and the Business Roundtable. Mrs. Rometty graduated from Northwestern University.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-ginni.jpg","group":"board_of_directors"},{"id":"brad-d-smith","name":"Brad D. Smith","title":"Director since 2025","bio":"Brad D. Smith has been the President of Marshall University since January 2022. Mr. Smith served as Executive Chairman of Intuit Inc. from January 2019 until January 2022, having previously served as President and Chief Executive Officer from January 2008 to December 2018 and as Chairman of the Board of Directors from January 2016 to December 2018. Mr. Smith currently sits on the boards of Amazon and the Marshall Health Network and is a co-founder of the Wing 2 Wing Foundation. He also served as a director of Nordstrom from 2013 to 2022, SurveyMonkey from 2017 to 2022 and Humana from 2022 to 2025. Mr. Smith graduated from Marshall University and received a Master's degree in Management from Aquinas College.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-brad-d-smith.png","group":"board_of_directors"},{"id":"mark-weinberger","name":"Mark A. Weinberger","title":"Director since 2024","bio":"Mark A. Weinberger was Global Chairman and Chief Executive Officer at Ernst & Young LLP (EY) from 2013 to 2019. Prior to joining EY, he served as Assistant Secretary of the U.S. Department of the Treasury (Tax Policy) and served on the Social Security Administration Advisory Board, President Obama's Infrastructure Task Force, and President Trump's Strategic and Policy Forum. Mr. Weinberger currently sits on the boards of public companies Johnson & Johnson, MetLife, and Saudi Aramco, as well as JUST Capital and the National Bureau of Economic Research. Mr. Weinberger graduated from Emory University, received an M.B.A. and J.D. from Case Western Reserve University, and received a Master of Laws in Taxation from Georgetown University Law Center.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-mark-weinberger.jpg","group":"board_of_directors"},{"id":"ashley-bacon","name":"Ashley Bacon","title":"Chief Risk Officer","bio":"Ashley Bacon is the Chief Risk Officer of the firm and a member of the firm's Operating Committee. He is responsible for the Risk Management and Compliance organization across the Commercial & Investment Bank, Consumer & Community Banking, Asset & Wealth Management and the firm's corporate activities. Bacon reports to Chairman and CEO Jamie Dimon and the Risk Committee of the Board. He joined the Risk organization in 2006 and also worked in the firm's Tokyo, Singapore and London offices in a variety of trading roles. Before joining J.P. Morgan in 1993, he traded international government bonds","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-abacon.jpg","group":"operating_committee"},{"id":"jeremy-barnum","name":"Jeremy Barnum","title":"Chief Financial Officer","bio":"Jeremy Barnum is the Chief Financial Officer of the firm and a member of the firm's Operating Committee. As CFO, Jeremy is responsible for Global Finance and Business Management, the Treasury/Chief Investment Office, Control Management and Firmwide Business Resiliency Office. Since joining the firm in 1994, Jeremy has held a number of leadership roles including head of Global Research for J.P. Morgan's Corporate & Investment Bank (CIB), and Chief Financial Officer and Chief of Staff for the Corporate & Investment Bank from 2013 to 2021. Jeremy graduated from Harvard College with a degree in Chemistry. He lives in New York and is married with two daughters.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-jeremy-barnum.jpg","group":"operating_committee"},{"id":"lori-beer","name":"Lori Beer","title":"Global Chief Information Officer","bio":"Lori Beer is the Global Chief Information Officer (CIO) of the firm and a member of the company's Operating Committee, responsible for the firm's technology systems and infrastructure worldwide. Beer manages an $18 billion budget and more than 63,000 technologists supporting the firm's retail, wholesale and asset and wealth management businesses. She also serves as the sponsor of the firm's Women on the Move Business Resource Group. Beer joined the firm in 2014 and was most recently the Chief Information Officer for the Corporate & Investment Bank (CIB). Prior to joining the firm, she was Executive Vice President of Specialty Businesses and Information Technology for WellPoint, Inc.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-lbeer.jpg","group":"operating_committee"},{"id":"tim-berry","name":"Tim Berry","title":"Global Head of Corporate Responsibility","bio":"Tim Berry is the Global Head of Corporate Responsibility and Chairman of the Mid-Atlantic Region for the firm and a member of the firm's Operating Committee. He oversees the firm's global government relations, sustainability, public engagement, and philanthropic efforts. He spent nearly 20 years in government service, including as the Chief of Staff to two Majority Leaders of the U.S. House of Representatives. He also spent five years in the private sector as Vice President for Government Relations at Time Warner and as Executive Vice President of Axios.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-tim-berry.jpg","group":"operating_committee"},{"id":"mary-callahan-erdoes","name":"Mary Callahan Erdoes","title":"CEO, Asset & Wealth Management","bio":"Mary Callahan Erdoes is Chief Executive Officer of the firm's Asset & Wealth Management line of business with $7 trillion in client assets and a 200-year-old legacy as a trusted fiduciary. Since joining the firm over 25 years ago, Erdoes has held senior roles across Asset & Wealth Management before becoming its CEO in 2009. Erdoes earned her Mathematics undergraduate degree at Georgetown University. She serves on the boards of the Harvard Management Company, the U.S.-China Business Council and the Robin Hood Foundation of New York City.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/ir/ceo-letters/2024/awm/awm-thumbnail.png","group":"operating_committee"},{"id":"stacey-friedman","name":"Stacey Friedman","title":"General Counsel","bio":"Stacey Friedman is Executive Vice President and General Counsel for the firm, and oversees the firm's Global Security department. She is a member of the firm's Operating Committee, and also serves as the Executive Sponsor of PRIDE. As General Counsel, Friedman is responsible for the firm's exposure to legal risk across the globe, including litigation and enforcement matters. She joined the firm in 2012, and served as the firm's Deputy General Counsel and as the General Counsel for the Corporate & Investment Bank prior to assuming her current role in 2016. Previously, she was a partner at Sullivan & Cromwell LLP in their Litigation Group.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-sfriedman.jpg","group":"operating_committee"},{"id":"teresa-heitsenrether","name":"Teresa Heitsenrether","title":"Chief Data & Analytics Officer","bio":"Teresa Heitsenrether is the Chief Data & Analytics Officer and a member of the firm's Operating Committee. She is responsible for setting data and analytics strategy and governance standards, as well as driving firmwide adoption of artificial intelligence to develop new products, enhance productivity, and improve risk management. Prior to her current role, Heitsenrether was the Global Head of Securities Services from 2015 to 2023. Heitsenrether earned a Bachelor of Science in Finance from Fordham University.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-heitsenrether.jpg","group":"operating_committee"},{"id":"marianne-lake","name":"Marianne Lake","title":"CEO, Consumer & Community Banking","bio":"Marianne Lake is the CEO of Consumer & Community Banking (CCB) and a member of the firm's Operating Committee. She is responsible for all of CCB, a business that serves more than 85 million consumers and 7 million small businesses in the United States. Lake has been with the firm for 25 years and was previously the CEO of Consumer Lending from 2019 to 2021. Prior to this, she was CFO for the firm from 2013 to 2019. She started her career as a chartered accountant at PricewaterhouseCoopers in their London and Sydney offices.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-marianne-lake.jpg","group":"operating_committee"},{"id":"robin-leopold","name":"Robin Leopold","title":"Head of Human Resources","bio":"Robin Leopold is Executive Vice President and Head of Human Resources for the firm, serving as a member of the company's Operating Committee. In her role, she shapes and drives the firm's global human capital strategy. Before joining the firm in 2010, Robin spent more than 20 years at Citi and its predecessor companies, including over a decade as the Head of Human Resources for the wealth management businesses which included Smith Barney, the Private Bank and Investment Research.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-rleopold.jpg","group":"operating_committee"},{"id":"douglas-petno","name":"Douglas B. Petno","title":"Co-CEO, Commercial & Investment Bank","bio":"Doug Petno is Co-CEO of the Commercial & Investment Bank (CIB) and a member of the firm's Operating Committee. He is jointly responsible for all of the CIB, which encompasses Global Banking, Markets, Payments and Securities Services. Petno has been with the firm for 35 years. From 2012 to 2024, he was the CEO of Commercial Banking. Under his leadership, CB expanded significantly in the United States and entered 27 countries. He received an A.B. degree in Biology from Williams College.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-dpetno.jpg","group":"operating_committee"},{"id":"jennifer-piepszak","name":"Jennifer Piepszak","title":"Chief Operating Officer","bio":"Jennifer Piepszak is the Chief Operating Officer (COO) of the firm and a member of the firm's Operating Committee. Piepszak has been with the firm for more than 30 years, most recently serving as Co-CEO of the Commercial & Investment Bank (CIB). From 2021 to 2024, she was Co-CEO of Consumer & Community Banking (CCB). Prior to that, Piepszak served as Chief Financial Officer of the firm from 2019 to 2021. Before becoming CFO, she spent eight years in CCB as CEO of Card Services, CEO of Business Banking, and CFO for Mortgage Banking. Piepszak holds a Bachelor of Science degree from Fairfield University.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-jpiepszak.jpg","group":"operating_committee"},{"id":"troy-rohrbaugh","name":"Troy Rohrbaugh","title":"Co-CEO, Commercial & Investment Bank","bio":"Troy Rohrbaugh is Co-CEO for the Commercial & Investment Bank (CIB) and a member of the firm's Operating Committee. Prior to his current role, Troy was co-head of Markets & Securities Services and previously the head of Macro Markets, which includes the Rates, Foreign Exchange, Emerging Markets and Commodities businesses. Troy has worked in the financial industry for more than 25 years and has managed businesses in New York, London and Asia. He has also served as the chair of the Global Financial Markets Association's Foreign Exchange Group.","image_url":"https://www.jpmorganchase.com/content/dam/jpmorganchase/images/headshots/headshot-troy.jpg","group":"operating_committee"},{"id":"allison-beer","name":"Allison Beer","title":"CEO, Card Services and Connected Commerce","bio":"Allison Beer is the chief executive officer for the firm's Card & Connected Commerce businesses and a member of the Consumer & Community Banking leadership team. She and her leadership team manage the credit card franchise with more than 59 million active accounts as of December 2024. Prior to this role, Allison was the firm's chief product officer, where she led the bank's agile transformation. Allison joined the firm in 2017 to lead payments partnerships and digital payments.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/new-allison-beer-headshot.jpg","group":"chase_executives"},{"id":"ben-walter","name":"Ben Walter","title":"CEO, Business Banking","bio":"Ben Walter is the Chief Executive Officer of Business Banking at the firm. Business Banking serves millions of small businesses across the United States.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/benwalte-317x179.jpg","group":"chase_executives"},{"id":"bori-cox","name":"Bori Cox","title":"Chief Financial Officer, CCB","bio":"Bori Cox is the Chief Financial Officer of the firm's Consumer & Community Banking division.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/thumbnail-bori-cox.jpg","group":"chase_executives"},{"id":"carla-hassan","name":"Carla Hassan","title":"Chief Marketing Officer","bio":"Carla Hassan is the Chief Marketing Officer of the firm, leading a global marketing organization responsible for the firm's brand, advertising, sponsorships, and digital marketing.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/carla-hassan-319x179.jpg","group":"chase_executives"},{"id":"danielle-bartolomei","name":"Danielle Bartolomei","title":"Chief Compliance Officer","bio":"Danielle Bartolomei is the Chief Compliance Officer of the firm, overseeing the global compliance program.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/danielle-bartolomei-thumbnail.jpg","group":"chase_executives"},{"id":"gill-haus","name":"Gill Haus","title":"Chief Information Officer","bio":"Gill Haus is the Chief Information Officer of the firm. He was appointed to the role in 2021 and leads the firm's technology and digital operations.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/gill-haus-v1.jpg","group":"chase_executives"},{"id":"jennifer-roberts","name":"Jennifer Roberts","title":"CEO, Consumer Banking","bio":"Jennifer Roberts is the Chief Executive Officer of Consumer Banking at the firm, which serves tens of millions of consumers through the firm's approximately 5,000 branches, digital channels, and banking products across the United States.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/jroberts-thumb.jpg","group":"chase_executives"},{"id":"jon-shaw","name":"Jon Shaw","title":"Chief Auditor","bio":"Jon Shaw is the Chief Auditor of the firm, responsible for the internal audit function across all business lines and corporate functions.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/jon-shaw-thumbnail.jpg","group":"chase_executives"},{"id":"julie-bohan","name":"Julie Bohan","title":"Head of Human Resources","bio":"Julie Bohan is the Head of Human Resources for the firm's Consumer & Community Banking division.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/julie-bohan-thumbnail.png","group":"chase_executives"},{"id":"kristin-lemkau","name":"Kristin Lemkau","title":"CEO, J.P. Morgan Wealth Management","bio":"Kristin Lemkau is the Chief Executive Officer of J.P. Morgan Wealth Management at the firm. She oversees the U.S. wealth management division, which includes a 5,000+ branch and office-based advisor network and J.P. Morgan Personal Advisors. J.P. Morgan Wealth Management has more than $1 trillion in assets under supervision. Before 2020, Lemkau was the Chief Marketing Officer of the firm, where she led a global marketing team of 2,000 people with a $5B+ budget.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/kristin-lemkau-thumbnail.jpg","group":"chase_executives"},{"id":"leslie-wims-morris","name":"Leslie Wims Morris","title":"CEO, Auto","bio":"Leslie Wims Morris is the CEO of Auto at the firm and a member of the Consumer & Community Banking leadership team. Auto is a leading provider of auto financing with a portfolio of $88 billion in assets and relationships with 75% of U.S. franchised automotive dealers. Joining the firm in 2018, Wims Morris held several leadership roles at the firm, most recently as Auto's President of Private Label Captive Finance.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/leslie-wims-morris-thumbnail.png","group":"chase_executives"},{"id":"mark-brucker","name":"Mark Brucker","title":"Chief Risk Officer, CCB","bio":"Mark Brucker is the Chief Risk Officer of the firm's Consumer & Community Banking division.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/mark-brucker-thumb.jpg","group":"chase_executives"},{"id":"matt-kane","name":"Matt Kane","title":"Head of Strategy & Business Development","bio":"Matt Kane is the Head of Strategy & Business Development for the firm, responsible for shaping corporate strategy and identifying growth opportunities.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/matt-kane-thumbnail-new.jpg","group":"chase_executives"},{"id":"mike-ashworth","name":"Mike Ashworth","title":"Chief Operations Officer","bio":"Mike Ashworth is the Chief Operations Officer of the firm, overseeing operational excellence across the consumer business.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/mike-ashworth-thumb.jpg","group":"chase_executives"},{"id":"pablo-rodriguez","name":"Pablo Rodriguez","title":"Chief Communications Officer","bio":"Pablo Rodriguez is the Chief Communications Officer of the firm, leading communications strategy and public affairs.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/pablo-thumbnail.png","group":"chase_executives"},{"id":"pauline-saunders","name":"Pauline Saunders","title":"Chief Control Manager","bio":"Pauline Saunders is the Chief Control Manager of the firm, responsible for the control management framework.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/pauline_thumbnail.jpg","group":"chase_executives"},{"id":"peter-muriungi","name":"Peter Muriungi","title":"CEO, Connected Commerce","bio":"Peter Muriungi is the chief executive officer of Connected Commerce and a member of the Consumer & Community Banking Leadership team. Connected Commerce connects more than 70 million digitally active customers with relevant merchant brands and experiences. Peter has held various leadership roles at the firm since 2013, most recently as the CEO of Auto.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/peter-thumbnail.png","group":"chase_executives"},{"id":"rohan-amin","name":"Rohan Amin, Ph.D.","title":"Chief Product Officer","bio":"Rohan Amin, Ph.D., is the Chief Product Officer of the firm. He joined the firm from Lockheed Martin in 2014, where he ran the global cybersecurity solutions division. He was appointed Chief Product Officer in 2021.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/rohan-amin-thumb.jpg","group":"chase_executives"},{"id":"sean-grzebin","name":"Sean Grzebin","title":"CEO, Home Lending","bio":"Sean Grzebin is the Chief Executive Officer of Home Lending at the firm, overseeing the mortgage origination and servicing business.","image_url":"https://media.chase.com/content/dam/chase/media-center/bios/grzebin-thumbnail-319x179.png","group":"chase_executives"}];
+
+// ══════════════════════════════════════════
+// QUESTION GENERATION
+// ══════════════════════════════════════════
+function generateQuestion(correctPerson, streak) {
+  const difficulty = Math.min(Math.floor(streak / 2), 4); // 0-4
+  const bio = correctPerson.bio || '';
+
+  // Extract facts from bio
+  const facts = [];
+
+  // Universities / degrees
+  const uniMatch = bio.match(/graduated from ([^.]+University[^.,]*|[^.]*College[^.,]*)/i);
+  if (uniMatch) facts.push({ q: `Who graduated from ${uniMatch[1].trim().replace(/^the /i,'')}?`, type:'bio' });
+
+  const mbaMatch = bio.match(/received [^.]*M\.B\.A\. from ([^.,]+)/i);
+  if (mbaMatch) facts.push({ q: `Who holds an MBA from ${mbaMatch[1].trim()}?`, type:'bio' });
+
+  // Previous companies
+  const prevMatch = bio.match(/(?:was|served as) (?:Chairman|CEO|President|Chief Executive|COO|CFO)[^at]*at ([A-Z][^.,]{3,40}?)(?:\s+from|\s+until|\s+in|\.|,)/);
+  if (prevMatch && !prevMatch[1].toLowerCase().includes('firm')) {
+    facts.push({ q: `Who previously led ${prevMatch[1].trim()}?`, type:'bio' });
+  }
+
+  // Year joined
+  const joinMatch = bio.match(/joined the firm (?:in|over) (\d{4}|more than \d+ years)/i);
+  if (joinMatch) facts.push({ q: `Who ${joinMatch[0].replace('the firm', 'joined the firm')}?`, type:'bio' });
+
+  // Role-based (always available)
+  const roleFacts = [
+    { q: `Who is the ${correctPerson.title}?`, type:'role' },
+    { q: `Which of these is the ${correctPerson.title}?`, type:'role' },
+  ];
+
+  // Name question (hardest — just show face, no clue)
+  const nameFact = { q: `What is this person's name?`, type:'name' };
+
+  // Pick by difficulty
+  let pool;
+  if (difficulty === 0) pool = roleFacts;
+  else if (difficulty === 1) pool = [...roleFacts, ...facts.slice(0,1)];
+  else if (difficulty === 2) pool = facts.length > 0 ? facts : roleFacts;
+  else if (difficulty === 3) pool = facts.length > 1 ? facts : [nameFact, ...roleFacts];
+  else pool = [nameFact, ...facts];
+
+  if (pool.length === 0) pool = roleFacts;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// ══════════════════════════════════════════
+// GAME STATE
+// ══════════════════════════════════════════
+let playerName = '';
+let deviceId = '';
+let streak = 0;
+let bestScore = 0;
+let correctPerson = null;
+let leftPerson = null;
+let rightPerson = null;
+let timerInterval = null;
+let timerSecondsLeft = 10;
+let answered = false;
+let usedPeople = [];
+let nextCountdownTimer = null;
+
+// ── DEVICE ID ──
+function getDeviceId() {
+  let id = localStorage.getItem('jpm_device_id');
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).substr(2, 12) + '_' + Date.now();
+    localStorage.setItem('jpm_device_id', id);
+  }
+  return id;
+}
+
+// ── STORAGE HELPERS ──
+async function storageGet(key, shared=false) {
+  try { return await window.storage.get(key, shared); } catch(e) { return null; }
+}
+async function storageSet(key, val, shared=false) {
+  try { return await window.storage.set(key, val, shared); } catch(e) { return null; }
+}
+async function storageList(prefix, shared=false) {
+  try { return await window.storage.list(prefix, shared); } catch(e) { return null; }
+}
+
+// ══════════════════════════════════════════
+// SCREEN MANAGEMENT
+// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// REGISTRATION
+// ══════════════════════════════════════════
+async function init() {
+  deviceId = getDeviceId();
+  // Check if device already registered
+  const saved = await storageGet('player:' + deviceId);
+  if (saved) {
+    const p = JSON.parse(saved.value);
+    playerName = p.name;
+    bestScore = p.bestScore || 0;
+    goHome();
+  } else {
+    showScreen('register');
+  }
+}
+
+document.getElementById('register-btn').addEventListener('click', async () => {
+  const raw = document.getElementById('name-input').value.trim();
+  const errEl = document.getElementById('name-error');
+  if (!raw) { errEl.textContent = 'Please enter your name.'; return; }
+  if (raw.length < 2) { errEl.textContent = 'At least 2 characters please.'; return; }
+
+  // Check if name taken
+  const nameKey = 'name:' + raw.toLowerCase().replace(/\s+/g,'_');
+  const existing = await storageGet(nameKey, true);
+  if (existing) { errEl.textContent = 'That name is taken — try another.'; return; }
+
+  // Register
+  playerName = raw;
+  bestScore = 0;
+  await storageSet(nameKey, deviceId, true);
+  await storageSet('player:' + deviceId, JSON.stringify({ name: playerName, bestScore: 0, deviceId }));
+  goHome();
+});
+
+document.getElementById('name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('register-btn').click();
+});
+
+// ══════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════
+async function goHome() {
+  // Refresh best score from storage
+  const saved = await storageGet('player:' + deviceId);
+  if (saved) {
+    const p = JSON.parse(saved.value);
+    bestScore = p.bestScore || 0;
+  }
+  document.getElementById('home-name-display').textContent = playerName;
+  document.getElementById('play-btn').textContent = bestScore > 0 ? 'Play again' : 'Play';
+  showScreen('home');
+  loadLeaderboard();
+}
+
+async function loadLeaderboard() {
+  const listEl = document.getElementById('leaderboard-list');
+  const percentEl = document.getElementById('percentile-display');
+  listEl.innerHTML = '<div class="loading-lb">Loading…</div>';
+
+  try {
+    const keys = await storageList('score:', true);
+    if (!keys || !keys.keys || keys.keys.length === 0) {
+      listEl.innerHTML = '<div class="loading-lb">No scores yet — be the first!</div>';
+      return;
+    }
+
+    // Fetch all scores
+    const scores = [];
+    for (const key of keys.keys) {
+      const res = await storageGet(key, true);
+      if (res) {
+        try { scores.push(JSON.parse(res.value)); } catch(e) {}
+      }
+    }
+
+    // Sort by score desc
+    scores.sort((a,b) => b.score - a.score);
+    const top10 = scores.slice(0, 10);
+
+    // Find my rank among all
+    const myRank = scores.findIndex(s => s.deviceId === deviceId);
+
+    // Build rows
+    let html = '';
+    top10.forEach((s, i) => {
+      const isMe = s.deviceId === deviceId;
+      const rankClass = i === 0 ? 'top' : '';
+      const dateStr = s.date ? new Date(s.date).toLocaleDateString('en-US', {month:'short', day:'numeric'}) : '';
+      html += `<div class="leaderboard-row">
+        <div class="leaderboard-rank ${rankClass}">${i+1}</div>
+        <div class="leaderboard-player ${isMe?'is-me':''}">${s.name}${isMe?' ★':''}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+          <div class="leaderboard-score">${s.score}</div>
+          <div class="leaderboard-date">${dateStr}</div>
+        </div>
+      </div>`;
+    });
+
+    // If I'm not in top 10 but have a score, show me at bottom
+    if (myRank >= 10 && bestScore > 0) {
+      const me = scores[myRank];
+      html += `<div class="leaderboard-row" style="opacity:0.6;">
+        <div class="leaderboard-rank">${myRank+1}</div>
+        <div class="leaderboard-player is-me">${me.name} ★</div>
+        <div class="leaderboard-score">${me.score}</div>
+      </div>`;
+    }
+
+    listEl.innerHTML = html;
+
+    // Percentile
+    if (bestScore > 0 && scores.length > 1) {
+      const below = scores.filter(s => s.score < bestScore).length;
+      const pct = Math.round((below / scores.length) * 100);
+      percentEl.innerHTML = `<div class="percentile-badge">You are better than ${pct}% of players</div>`;
+    } else {
+      percentEl.innerHTML = '';
+    }
+  } catch(e) {
+    listEl.innerHTML = '<div class="loading-lb">Leaderboard unavailable</div>';
+  }
+}
+
+document.getElementById('play-btn').addEventListener('click', startGame);
+
+// ══════════════════════════════════════════
+// GAME LOGIC
+// ══════════════════════════════════════════
+function startGame() {
+  streak = 0;
+  usedPeople = [];
+  nextQuestion();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function pickDecoy(correct) {
+  // Pick someone different from correct — prefer same group for higher streaks
+  const sameGroup = PEOPLE.filter(p => p.id !== correct.id && p.group === correct.group);
+  const pool = sameGroup.length > 0 && streak >= 3 ? sameGroup : PEOPLE.filter(p => p.id !== correct.id);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function nextQuestion() {
+  answered = false;
+  clearInterval(timerInterval);
+  if (nextCountdownTimer) { clearInterval(nextCountdownTimer); nextCountdownTimer = null; }
+
+  // Reset photo card styles
+  document.getElementById('photo-left').className = 'photo-card';
+  document.getElementById('photo-right').className = 'photo-card';
+
+  // Pick correct person — avoid repeats until exhausted
+  let available = PEOPLE.filter(p => !usedPeople.includes(p.id));
+  if (available.length < 2) { usedPeople = []; available = PEOPLE; }
+
+  correctPerson = available[Math.floor(Math.random() * available.length)];
+  usedPeople.push(correctPerson.id);
+
+  const decoy = pickDecoy(correctPerson);
+
+  // Randomly assign sides
+  const leftIsCorrect = Math.random() < 0.5;
+  leftPerson = leftIsCorrect ? correctPerson : decoy;
+  rightPerson = leftIsCorrect ? decoy : correctPerson;
+
+  // Set images
+  document.getElementById('img-left').src = leftPerson.image_url;
+  document.getElementById('img-left').alt = 'Person A';
+  document.getElementById('img-right').src = rightPerson.image_url;
+  document.getElementById('img-right').alt = 'Person B';
+
+  // Generate question
+  const qObj = generateQuestion(correctPerson, streak);
+  document.getElementById('game-question').textContent = qObj.q;
+
+  // Timer — gets faster with streak
+  const timeLimit = Math.max(5, 10 - Math.floor(streak / 3));
+  timerSecondsLeft = timeLimit;
+  updateTimerBar(timeLimit, timeLimit);
+  timerInterval = setInterval(() => {
+    timerSecondsLeft -= 0.1;
+    updateTimerBar(timerSecondsLeft, timeLimit);
+    if (timerSecondsLeft <= 0) {
+      clearInterval(timerInterval);
+      handleAnswer(null); // timeout = wrong
+    }
+  }, 100);
+
+  // Update streak UI
+  updateStreakUI();
+  showScreen('game');
+
+  // Touch swipe
+  setupSwipe();
+}
+
+function updateTimerBar(current, total) {
+  const pct = Math.max(0, (current / total) * 100);
+  const bar = document.getElementById('timer-bar');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('urgent', pct < 30);
+}
+
+function updateStreakUI() {
+  document.getElementById('streak-number').textContent = streak;
+  const ticker = document.getElementById('streak-ticker');
+  const pips = Math.min(streak, 10);
+  ticker.innerHTML = '';
+  for (let i = 0; i < Math.max(pips, 5); i++) {
+    const pip = document.createElement('div');
+    pip.className = 'streak-pip' + (i < pips ? ' active' : '');
+    ticker.appendChild(pip);
+  }
+}
+
+function chooseLeft() { if (!answered) handleAnswer(leftPerson); }
+function chooseRight() { if (!answered) handleAnswer(rightPerson); }
+
+function handleAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const isCorrect = chosen && chosen.id === correctPerson.id;
+
+  if (isCorrect) {
+    streak++;
+    showCorrectScreen();
+  } else {
+    // Save score if it's best
+    const finalStreak = streak;
+    streak = 0;
+    showWrongScreen(finalStreak);
+  }
+}
+
+async function showCorrectScreen() {
+  launchConfetti();
+  document.getElementById('correct-name').textContent = correctPerson.name;
+  document.getElementById('correct-role').textContent = correctPerson.title;
+  document.getElementById('correct-streak-num').textContent = streak;
+  showScreen('correct');
+
+  let countdown = 2;
+  document.getElementById('next-countdown').textContent = `Next question in ${countdown}…`;
+  nextCountdownTimer = setInterval(() => {
+    countdown--;
+    if (countdown > 0) {
+      document.getElementById('next-countdown').textContent = `Next question in ${countdown}…`;
+    } else {
+      clearInterval(nextCountdownTimer);
+      nextCountdownTimer = null;
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+async function showWrongScreen(finalStreak) {
+  document.getElementById('wrong-photo').src = correctPerson.image_url;
+  document.getElementById('wrong-correct-name').textContent = correctPerson.name;
+  document.getElementById('wrong-correct-role').textContent = correctPerson.title;
+  document.getElementById('wrong-best-score').textContent = Math.max(finalStreak, bestScore);
+
+  if (finalStreak > bestScore) {
+    bestScore = finalStreak;
+    // Save to storage
+    await storageSet('player:' + deviceId, JSON.stringify({ name: playerName, bestScore, deviceId }));
+    await storageSet('score:' + deviceId, JSON.stringify({
+      name: playerName,
+      score: bestScore,
+      deviceId,
+      date: new Date().toISOString()
+    }), true);
+  }
+
+  showScreen('wrong');
+}
+
+document.getElementById('wrong-home-btn').addEventListener('click', goHome);
+
+// ══════════════════════════════════════════
+// CONFETTI
+// ══════════════════════════════════════════
+function launchConfetti() {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#0f2044','#2a4a80','#c9a84c','#1a3560','#d1d0cc','#8a8a85'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${4+Math.random()*8}px;
+      height: ${4+Math.random()*8}px;
+      border-radius: ${Math.random()>0.5?'50%':'2px'};
+      animation-duration: ${1.5+Math.random()*2}s;
+      animation-delay: ${Math.random()*0.5}s;
+    `;
+    wrap.appendChild(piece);
+  }
+  setTimeout(() => { wrap.innerHTML = ''; }, 3000);
+}
+
+// ══════════════════════════════════════════
+// TOUCH SWIPE
+// ══════════════════════════════════════════
+function setupSwipe() {
+  const area = document.getElementById('photos-area');
+  let startX = null;
+
+  area.ontouchstart = e => { startX = e.touches[0].clientX; };
+  area.ontouchend = e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      if (dx > 0) chooseRight();
+      else chooseLeft();
+    }
+    startX = null;
+  };
+}
+
+// ══════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
